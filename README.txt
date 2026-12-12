@@ -188,8 +188,8 @@ D-03
   Input  : Stop MySQL, kirim data valid
   Harapan: data tetap ditampilkan, muncul info belum tersimpan
   Hasil  : "Data berhasil diterima", info merah "belum tersimpan ke
-           database"
+           database" 
   Status : Lulus
 
 LUARAN AKHIR
-Tautan repository: https://github.com/shabiravikha/buku_tamu
+Tautan repository: https://github.com/shabiravikha/pjbl-buku-tamu 
