@@ -28,7 +28,6 @@
         <button type="submit">Kirim</button>
     </form>
 
-    <p class="tautan"><a href="daftar.php">Lihat daftar tamu</a></p>
 </main>
 </body>
 </html>

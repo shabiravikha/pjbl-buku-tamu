@@ -40,28 +40,8 @@ if ($pesan_b === "" || mb_strlen($pesan_b, "UTF-8") > 500) {
     $errors[] = "Pesan wajib diisi, maksimal 500 karakter.";
 }
 
-// 5. Bonus: jika data valid, simpan ke database
-$tersimpan = false;
-$idTamu    = null;
-
 if ($errors) {
     http_response_code(422);
-} else {
-    try {
-        include "koneksi.php";
-
-        $query = mysqli_prepare($koneksi,
-            "INSERT INTO tamu (nama, email, pesan) VALUES (?, ?, ?)");
-        mysqli_stmt_bind_param($query, "sss", $nama_b, $email_b, $pesan_b);
-        mysqli_stmt_execute($query);
-
-        $tersimpan = true;
-        $idTamu    = mysqli_insert_id($koneksi);
-        mysqli_close($koneksi);
-    } catch (mysqli_sql_exception $ex) {
-        // Database gagal: data tetap ditampilkan, hanya tidak tersimpan
-        $tersimpan = false;
-    }
 }
 ?>
 <!doctype html>
@@ -87,19 +67,10 @@ if ($errors) {
     <p>Email: <?= e($email_b) ?></p>
     <h2>Pesan</h2>
     <p class="pesan"><?= e($pesan_b) ?></p>
-
-    <?php if ($tersimpan): ?>
-      <p class="info sukses">Data tersimpan ke database (ID tamu: <?= e((string) $idTamu) ?>).</p>
-    <?php else: ?>
-      <p class="info gagal">Data ditampilkan, tetapi belum tersimpan ke database.
-         Pastikan MySQL di XAMPP sudah Start dan database buku_tamu sudah dibuat.</p>
-    <?php endif; ?>
+    <p>Data hanya ditampilkan, tidak disimpan permanen.</p>
   <?php endif; ?>
 
-  <p class="tautan">
-    <a href="tambah_data.php">Kembali ke form</a>
-    <a href="daftar.php">Lihat daftar tamu</a>
-  </p>
+  <p class="tautan"><a href="tambah_data.php">Kembali ke form</a></p>
 </main>
 </body>
 </html>

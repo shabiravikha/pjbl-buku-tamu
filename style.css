@@ -27,15 +27,7 @@ button:focus-visible, a:focus-visible {
   body { padding: 12px; }
   main { margin: 12px auto; padding: 16px; }
 }
-/* Tambahan: tautan, kotak info, dan tabel daftar tamu */
-main.lebar { max-width: 900px; }
+/* Tambahan: tautan dan daftar kesalahan */
 .tautan { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; }
 a { color: #08707c; font-weight: 600; }
 .kesalahan { color: #a12b1f; }
-.info { padding: 12px; border-radius: 6px; }
-.info.sukses { background: #e3f4ef; color: #0e5a3d; }
-.info.gagal { background: #fdecea; color: #8a1f14; }
-.tabel-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; border-bottom: 1px solid #d5dee4; text-align: left; vertical-align: top; }
-th { background: #08707c; color: white; }

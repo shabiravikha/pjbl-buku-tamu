@@ -11,30 +11,22 @@ TUJUAN DAN BATAS
 Aplikasi menerima tiga input (nama, email, pesan) melalui form dengan
 metode POST, memvalidasinya di server dengan PHP, lalu menampilkan
 respons sukses atau daftar kesalahan.
-Bonus (atas arahan dosen): data yang valid juga disimpan ke database
-MySQL buku_tamu dan bisa dilihat di halaman daftar.php. Jika database
-belum aktif, data tetap ditampilkan, hanya tidak tersimpan.
-Batas aplikasi: tidak mengirim email.
+Batas aplikasi: data tidak disimpan permanen (tanpa database) dan
+tidak mengirim email.
 
 CARA MENJALANKAN
-Kebutuhan       : XAMPP (Apache dan MySQL), PHP 8.x dengan mbstring aktif
+Kebutuhan       : XAMPP (Apache), PHP 8.x dengan mbstring aktif
 Lingkungan uji  : PHP 8.2.12, mbstring tersedia (cek-lingkungan.php)
 Folder          : C:\xampp\htdocs\pwebdasar\buku_tamu_db
 Langkah:
-1. Jalankan XAMPP, lalu Start Apache dan MySQL.
-2. Buka http://localhost/phpmyadmin, tab Import, pilih
-   database/buku_tamu.sql, lalu klik Go (sekali saja).
-3. Buka http://localhost/pwebdasar/buku_tamu_db/tambah_data.php
+1. Jalankan XAMPP, lalu Start Apache.
+2. Buka http://localhost/pwebdasar/buku_tamu_db/tambah_data.php
 
 DAFTAR BERKAS
 tambah_data.php     : form buku tamu (nama, email, pesan);
                       nama file sesuai arahan dosen (pengganti index.php)
-style.css           : tampilan form, respons, dan tabel
-proses.php          : penerima POST, validasi server, simpan ke database,
-                      respons sukses/gagal
-koneksi.php         : koneksi ke database MySQL (bonus)
-daftar.php          : menampilkan semua data tamu dari database (bonus)
-database/buku_tamu.sql : struktur database dan tabel tamu (bonus)
+style.css           : tampilan form dan respons
+proses.php          : penerima POST, validasi server, respons sukses/gagal
 latihan.php         : latihan variabel, echo, dan if (minggu 10)
 cek-lingkungan.php  : alat bantu cek versi PHP dan mbstring
 README.txt          : dokumentasi proyek
@@ -42,7 +34,6 @@ README.txt          : dokumentasi proyek
 ATURAN INPUT (diperiksa di server setelah trim)
 Nama  : wajib diisi, maksimal 80 karakter
 Email : format valid (FILTER_VALIDATE_EMAIL), maksimal 50 karakter
-        (disamakan dengan kolom email VARCHAR(50) di database)
 Pesan : wajib diisi, maksimal 500 karakter
 Jika ada aturan yang gagal, server mengirim status 422 dan menampilkan
 daftar kesalahan. Permintaan selain POST ditolak dengan status 405.
@@ -110,9 +101,8 @@ W12-06b
 
 W12-07a
   Input  : email 50 karakter (20 a + @ + 25 b + .com)
-  Harapan: lolos dan tersimpan ke database
-  Hasil  : "Data berhasil diterima", email tampil, info "Data
-           tersimpan ke database (ID tamu: 3)"
+  Harapan: lolos
+  Hasil  : "Data berhasil diterima", email tampil
   Status : Lulus
 
 W12-07b
@@ -170,26 +160,11 @@ Perbaikan : koneksi diganti mysqli_connect; penamaan variabel
             menjadi 50 karakter; ditambah daftar.php dan
             database/buku_tamu.sql.
 
-UJI DATABASE (BONUS)
-D-01
-  Input  : Rani; rani@example.com; halo kampus (MySQL aktif)
-  Harapan: sukses, muncul "Data tersimpan ke database"
-  Hasil  : "Data berhasil diterima", info "Data tersimpan ke database
-           (ID tamu: 1)"
-  Status : Lulus
-
-D-02
-  Input  : buka daftar.php
-  Harapan: data Rani tampil di tabel
-  Hasil  : Jumlah tamu: 1, baris Rani; rani@example.com; halo kampus
-  Status : Lulus
-
-D-03
-  Input  : Stop MySQL, kirim data valid
-  Harapan: data tetap ditampilkan, muncul info belum tersimpan
-  Hasil  : "Data berhasil diterima", info merah "belum tersimpan ke
-           database" 
-  Status : Lulus
+PERUBAHAN SETELAH PENGUMPULAN
+Fitur bonus database (koneksi.php, daftar.php, database/buku_tamu.sql)
+dihapus agar aplikasi sesuai RPS: data hanya diterima lewat POST,
+divalidasi, lalu ditampilkan kembali tanpa disimpan. Batas email 50
+karakter tetap dipakai.
 
 LUARAN AKHIR
-Tautan repository: https://github.com/shabiravikha/pjbl-buku-tamu 
+Tautan repository: https://github.com/shabiravikha/buku_tamu
